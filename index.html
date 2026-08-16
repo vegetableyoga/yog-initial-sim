@@ -36,11 +36,33 @@
         img { width: 100%; height: auto; display: block; pointer-events: none; }
         .black-inv { filter: invert(1); }
 
-        /* ブルブルアニメーションの復活 */
+        /* ブルブルアニメーション */
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
         .shaking { animation: shake 0.1s ease-in-out infinite; }
 
-        .hint { margin-top: 8px; font-size: 13px; font-weight: bold; color: #999; letter-spacing: 1px; }
+        /* 洗練されたカプセル型ヒントUI */
+        .hint { 
+            margin-top: 14px; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+            padding: 7px 16px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            color: #555; 
+            letter-spacing: 1px; 
+            background: #f7f7f8; 
+            border: 1px solid #e2e2e4; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            user-select: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+        }
+        .hint:hover { background: #eee; color: #222; }
+        .hint:active { transform: scale(0.96); }
+        .hint .icon { font-size: 13px; }
+
         .controls { width: 100%; padding: 15px 0 30px; } 
         label { display: block; font-size: 10px; font-weight: bold; margin-bottom: 5px; color: #aaa; letter-spacing: 2px; }
         input { width: 100%; padding: 12px; font-size: 24px; font-family: 'Montserrat'; border: 2px solid #eee; text-align: center; border-radius: 4px; margin-bottom: 15px; outline: none; text-transform: uppercase; box-sizing: border-box; }
@@ -75,7 +97,9 @@
                     </div>
                 </div>
             </div>
-            <div class="hint">Click mat to flip!!</div>
+            <div class="hint" onclick="document.getElementById('mat').classList.toggle('flipped')">
+                Tap mat to flip <span class="icon">🔄</span>
+            </div>
         </div>
         <div class="controls">
             <label>3-LETTER INITIALS (A-Z ONLY)</label>
@@ -112,13 +136,11 @@
             function updateDisplay() {
                 if (isComposing) return;
                 
-                // 置換処理
                 let val = input.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3);
                 input.value = val;
                 tf.textContent = val;
                 tb.textContent = val;
 
-                // ブルブル判定の復活
                 if (val.length > 0 && val.length < 3) {
                     tf.classList.add('shaking'); tb.classList.add('shaking');
                 } else {
@@ -137,12 +159,11 @@
                 document.getElementById('palette').appendChild(el);
             });
 
-            // Mac/IME対応のリスナー
             input.addEventListener('compositionstart', () => { isComposing = true; });
             input.addEventListener('compositionend', () => { isComposing = false; updateDisplay(); });
             input.addEventListener('input', updateDisplay);
 
-            updateColor(colors[1]); // 初期カラー
+            updateColor(colors[1]);
         });
     </script>
 </body>
