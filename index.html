@@ -12,11 +12,11 @@
     <style>
         :root { --mat-b: #1a1a1a; --w: min(400px, 85vw); --h: calc(var(--w) * 0.55); }
         * { -webkit-tap-highlight-color: transparent; outline: none; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; background: #fff; color: #333; overflow-x: hidden; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 15px 20px; margin: 0; background: #fff; color: #333; overflow-x: hidden; }
         .master-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 500px; }
-        h1 { font-weight: 200; letter-spacing: 5px; margin: 20px 0 15px; font-size: 1.3rem; text-align: center; }
+        h1 { font-weight: 200; letter-spacing: 5px; margin: 15px 0 10px; font-size: 1.25rem; text-align: center; }
 
-        .mini { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; font-size: 10px; color: #aaa; font-weight: bold; width: 100%; }
+        .mini { display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; font-size: 10px; color: #aaa; font-weight: bold; width: 100%; }
         .thumb-container { position: relative; display: flex; justify-content: center; align-items: center; width: 160px; }
         .thumb { width: 40px; height: 160px; background: var(--mat-b); border: 1px solid #eee; position: relative; }
         .label-200 { position: absolute; right: calc(50% + 30px); top: 50%; transform: translateY(-50%); white-space: nowrap; }
@@ -40,43 +40,40 @@
         @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
         .shaking { animation: shake 0.1s ease-in-out infinite; }
 
-        /* 洗練された上矢印付きバッジ型ヒントUI */
+        /* 1行・省スペースのバッジ型ヒントUI */
         .hint { 
-            margin-top: 14px; 
+            margin-top: 10px; 
             display: inline-flex; 
-            flex-direction: column; 
             align-items: center; 
             justify-content: center;
-            gap: 3px; 
-            padding: 8px 18px; 
+            gap: 6px; 
+            padding: 6px 14px; 
             font-size: 11px; 
             font-weight: bold; 
             color: #555; 
-            letter-spacing: 1px; 
+            letter-spacing: 0.5px; 
             background: #f7f7f8; 
             border: 1px solid #e2e2e4; 
-            border-radius: 12px; 
+            border-radius: 20px; 
             cursor: pointer; 
             user-select: none;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
             transition: all 0.2s ease;
         }
         .hint:hover { background: #eee; color: #222; }
         .hint:active { transform: scale(0.96); }
-        
-        .up-arrow { font-size: 9px; line-height: 1; color: #777; }
-        .hint-text { display: inline-flex; align-items: center; gap: 6px; }
-        .hint-text .icon { font-size: 12px; line-height: 1; }
+        .hint .up-arrow { font-size: 9px; color: #777; line-height: 1; }
+        .hint .icon { font-size: 12px; line-height: 1; }
 
-        .controls { width: 100%; padding: 15px 0 30px; } 
+        .controls { width: 100%; padding: 12px 0 25px; } 
         label { display: block; font-size: 10px; font-weight: bold; margin-bottom: 5px; color: #aaa; letter-spacing: 2px; }
-        input { width: 100%; padding: 12px; font-size: 24px; font-family: 'Montserrat'; border: 2px solid #eee; text-align: center; border-radius: 4px; margin-bottom: 15px; outline: none; text-transform: uppercase; box-sizing: border-box; }
+        input { width: 100%; padding: 10px; font-size: 22px; font-family: 'Montserrat'; border: 2px solid #eee; text-align: center; border-radius: 4px; margin-bottom: 12px; outline: none; text-transform: uppercase; box-sizing: border-box; }
         
-        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 8px; }
         .dot-item { text-align: center; cursor: pointer; }
         .dot { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent; transition: 0.2s; }
-        .dot-item.active .dot { border-color: #000; transform: scale(1.4); }
-        .name { font-size: 8px; margin-top: 10px; color: #ccc; }
+        .dot-item.active .dot { border-color: #000; transform: scale(1.3); }
+        .name { font-size: 8px; margin-top: 6px; color: #ccc; }
     </style>
 </head>
 <body>
@@ -103,8 +100,7 @@
                 </div>
             </div>
             <div class="hint" onclick="document.getElementById('mat').classList.toggle('flipped')">
-                <div class="up-arrow">▲</div>
-                <div class="hint-text">Tap mat to flip <span class="icon">🔄</span></div>
+                <span class="up-arrow">▲</span> Tap mat to flip <span class="icon">🔄</span>
             </div>
         </div>
         <div class="controls">
